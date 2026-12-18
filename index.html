@@ -938,9 +938,9 @@ function initReveal(){
   var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');obs.unobserve(e.target);}});},{threshold:0.1});
   page.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
 }
-// Set this to your Formspree form ID (e.g. 'xyzabcd') to deliver requests by email automatically.
-// While it is empty, the form opens the visitor's email app with the request filled in.
-var FORMSPREE_ID='';
+// Web3Forms access key: requests are emailed to info@kzshield.com.
+// This key is designed to be public. If it is ever removed, the form falls back to opening the visitor's email app.
+var WEB3FORMS_KEY='7b35a258-f9c4-4c65-9596-fdd750d21d8c';
 function submitForm(){
   function v(id){var el=document.getElementById(id);return el&&el.value?el.value.trim():'';}
   var err=document.getElementById('formError');
@@ -954,7 +954,7 @@ function submitForm(){
     document.getElementById('contactFormWrap').style.display='none';
     document.getElementById('formSuccess').style.display='block';
   }
-  if(!FORMSPREE_ID){
+  if(!WEB3FORMS_KEY){
     var body=Object.keys(data).map(function(k){return k+': '+data[k];}).join('\n');
     window.location.href='mailto:info@kzshield.com?subject='+encodeURIComponent('Free security check request - '+(data.Company||fname))+'&body='+encodeURIComponent(body);
     done('Your email app should open with your request filled in. Just press Send. If it did not open, email info@kzshield.com or call (267) 904-2959.');
@@ -962,12 +962,11 @@ function submitForm(){
   }
   var btn=document.getElementById('formSubmitBtn');
   btn.disabled=true;btn.textContent='Sending...';
-  var fd=new FormData();
-  Object.keys(data).forEach(function(k){fd.append(k,data[k]);});
-  fd.append('_subject','Free security check request - '+(data.Company||fname));
-  fd.append('_replyto',email);
-  fetch('https://formspree.io/f/'+encodeURIComponent(FORMSPREE_ID),{method:'POST',body:fd,headers:{'Accept':'application/json'}})
-    .then(function(r){if(!r.ok)throw new Error('send failed');done();})
+  var payload={access_key:WEB3FORMS_KEY,subject:'Free security check request - '+(data.Company||fname),from_name:'KZShield website',replyto:email,botcheck:''};
+  Object.keys(data).forEach(function(k){payload[k]=data[k];});
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+    .then(function(r){return r.json();})
+    .then(function(j){if(!j||!j.success)throw new Error('send failed');done();})
     .catch(function(){
       btn.disabled=false;btn.innerHTML='Submit Request &rarr;';
       err.textContent='Sorry, your request could not be sent. Please email info@kzshield.com or call (267) 904-2959.';
