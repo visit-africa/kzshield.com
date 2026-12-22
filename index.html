@@ -337,6 +337,142 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:64px
   .shield-visual{display:none}.footer-grid{grid-template-columns:1fr 1fr;gap:32px}
   .hero h1{letter-spacing:-2px}.contact-grid{grid-template-columns:1fr;gap:40px}.form-row{grid-template-columns:1fr}
 }
+
+/* Hero: without this, the one-line ticker stretches the hero wider than the screen */
+.hero>.container{width:100%;min-width:0}
+
+/* ── MOBILE LAYOUT (900px and below) ── */
+.m-view,.m-only,.m-footer,.m-bar{display:none}
+.m-menu{display:none}
+@media(max-width:900px){
+  #cyberBg,body::before,body::after{display:none}
+  html{scroll-padding-top:80px}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom));font-size:16px;line-height:1.55}
+  nav{padding:10px 12px 10px 20px;background:var(--bg);backdrop-filter:none}
+  nav .logo img{height:46px!important}
+  .nav-links,.nav-email,.nav-cta{display:none!important}
+  .hamburger{width:48px;height:48px;align-items:center;justify-content:center;gap:9px}
+  .hamburger span{width:22px;height:2px;background:var(--text)}
+  .hamburger span:nth-child(3){display:none}
+  #page-home>*:not(.m-view),#page-services>*:not(.m-view),#page-about>*:not(.m-view),.page>footer,.contact-hero,.contact-grid>div:first-child{display:none!important}
+  .m-view{display:flex;flex-direction:column;gap:52px;max-width:600px;margin:0 auto;padding:104px 20px 0;position:relative;z-index:2}
+  .m-only{display:block}
+  .m-view section{display:flex;flex-direction:column;gap:16px}
+  .m-view h1{font-family:'Outfit',sans-serif;font-weight:800;font-size:clamp(34px,10.8vw,46px);line-height:1.04;letter-spacing:-1px}
+  .m-view .m-hero h1{font-size:clamp(40px,12.8vw,60px);line-height:1;letter-spacing:-1.5px}
+  .m-view h1 span{color:var(--accent)}
+  .m-view h2{font-family:'Outfit',sans-serif;font-weight:700;font-size:30px;line-height:1.12;letter-spacing:-.5px}
+  .m-view h3{font-family:'Outfit',sans-serif;font-weight:600;font-size:19px;line-height:1.25}
+  .m-view p{color:#c3dae6}
+  .m-view .m-big{font-size:17px}
+  .m-view .m-sub{font-family:'Outfit',sans-serif;font-weight:500;font-size:23px;line-height:1.25;color:#9dbdd0}
+  .m-view .m-small{font-size:14px;color:#9dbdd0}
+  .m-btn,.m-btn2{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:0 16px;border-radius:6px;border:0;background:var(--accent);color:#04131a;font-family:'Manrope',sans-serif;font-weight:700;font-size:17px;text-decoration:none;cursor:pointer}
+  .m-btn2{background:none;border:1px solid #35587a;color:var(--text);font-weight:600;font-size:16px}
+  .m-link{align-self:flex-start;min-height:44px;background:none;border:0;padding:0;color:var(--accent);font:700 16px 'Manrope',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .m-stack{display:flex;flex-direction:column;gap:12px}
+  .m-panel{padding:24px 20px;border-radius:10px;background:#0b1b2a}
+  .m-panel h2{font-size:22px}
+  .m-tiles{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .m-tiles li{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:6px;background:#12283b;font-weight:600}
+  .m-tiles svg{color:var(--accent)}
+  .m-row{display:flex;align-items:center;gap:14px;width:100%;padding:18px;border:0;border-radius:10px;background:#0b1b2a;color:var(--text);font:400 15px/1.5 'Manrope',sans-serif;text-align:left;cursor:pointer}
+  .m-row>svg:first-child{flex:none;color:#8fabff}
+  .m-row>svg:last-child,.m-svc svg{flex:none;color:var(--accent)}
+  .m-row span{flex:1;color:#a9c6d6}
+  .m-row strong{display:block;font-family:'Outfit',sans-serif;font-weight:600;font-size:19px;line-height:1.35;color:var(--text)}
+  .m-view summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;font-family:'Outfit',sans-serif;font-weight:600}
+  .m-view summary::-webkit-details-marker{display:none}
+  .m-view summary::after{content:'';flex:none;width:18px;height:18px;background:linear-gradient(var(--accent),var(--accent)) center/18px 2px no-repeat,linear-gradient(var(--accent),var(--accent)) center/2px 18px no-repeat}
+  .m-view details[open]>summary::after{background:linear-gradient(var(--accent),var(--accent)) center/18px 2px no-repeat}
+  .m-faq details{border-bottom:1px solid #1f364e}
+  .m-faq summary{min-height:62px;padding:12px 0;font-size:19px;line-height:1.25}
+  .m-faq p{padding:0 28px 20px 0}
+  .m-steps{list-style:none;display:flex;flex-direction:column;gap:26px}
+  .m-steps li{display:flex;gap:16px}
+  .m-steps b{flex:none;width:34px;font-family:'Outfit',sans-serif;font-weight:800;font-size:34px;line-height:1;color:var(--accent)}
+  .m-who{display:flex;align-items:center;gap:16px}
+  .m-who i{flex:none;width:64px;height:64px;border-radius:50%;background:#1a4d8b;display:flex;align-items:center;justify-content:center;font:700 22px 'Outfit',sans-serif;color:#fff}
+  .m-who p{font-size:15px;color:#a9c6d6}
+  .m-group{border-radius:10px;background:#0b1b2a}
+  .m-group summary{min-height:76px;padding:14px 18px;font-size:21px;line-height:1.2}
+  .m-group small{display:block;margin-top:3px;font:500 14px 'Manrope',sans-serif;color:#a9c6d6}
+  .m-group div{padding:0 18px 6px}
+  .m-svc{display:flex;align-items:center;gap:14px;width:100%;padding:16px 0;border:0;border-top:1px solid #1f364e;background:none;color:#c3dae6;font:400 15px/1.5 'Manrope',sans-serif;text-align:left;cursor:pointer}
+  .m-svc span{flex:1}
+  .m-svc strong{display:block;font-family:'Outfit',sans-serif;font-weight:600;font-size:19px;line-height:1.35;color:var(--text)}
+  .m-facts{list-style:none;display:flex;flex-direction:column;gap:10px;font-weight:600}
+  .m-vals>div{padding:18px 0;border-top:1px solid #1f364e}
+  .m-vals h3{margin-bottom:4px}
+  .m-footer{display:block;max-width:600px;margin:56px auto 0;padding:36px 20px 32px;background:none;border-top:1px solid #1a2e44;position:relative;z-index:2}
+  .m-footer a{display:flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
+  .m-footer a[href^=tel]{font-family:'Outfit',sans-serif;font-size:24px;color:var(--text);text-decoration:none}
+  .m-footer p{margin-top:10px;font-size:14px;color:#9dbdd0}
+  .m-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:150;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#0b1b2a;border-top:1px solid #1f364e}
+  .m-bar .m-btn,.m-bar .m-btn2{min-height:50px;font-size:16px;font-weight:700}
+  .m-bar .m-btn2{width:auto;flex:none;gap:8px;padding:0 20px}
+  .m-bar .m-long{display:none}
+  .m-bar.contact .m-btn,.m-bar.contact .m-short{display:none}
+  .m-bar.contact .m-btn2{flex:1}
+  .m-bar.contact .m-long{display:inline}
+  .m-menu[open]{display:flex;flex-direction:column;position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;border:0;background:var(--bg);color:var(--text);overflow:auto}
+  .m-menu header{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 20px;border-bottom:1px solid var(--border)}
+  .m-menu header img{height:46px;width:auto}
+  .m-close{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--text);cursor:pointer}
+  .m-links{padding:20px 20px 0}
+  .m-links button{display:flex;align-items:center;width:100%;min-height:68px;padding:0;background:none;border:0;border-bottom:1px solid #1f364e;color:var(--text);font:600 30px 'Outfit',sans-serif;cursor:pointer}
+  .m-menu .m-stack{margin-top:auto;padding:32px 20px 28px}
+  .m-menu .m-mail{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--accent);font-weight:600}
+  button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #8fabff;outline-offset:3px}
+
+  /* Contact form */
+  #page-contact .contact-section{padding:28px 0 0}
+  #page-contact .contact-section .container{max-width:600px}
+  #page-contact:has(#formSuccess[style*="block"]) .m-view{display:none}
+  #page-contact:has(#formSuccess[style*="block"]) .contact-section{padding-top:104px}
+  .contact-form-wrap{background:none;border:0;padding:0}
+  .form-title,.form-sub,.d-only,.form-group:has(#lname),.form-group:has(#size),.form-group:has(#message){display:none}
+  .form-row{gap:0}
+  .form-group label{font-family:'Manrope',sans-serif;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text);margin-bottom:6px}
+  .form-group input,.form-group select{min-height:52px;padding:0 14px;font-size:16px;border:1px solid #4a7196;border-radius:6px;background-color:#0b1b2a}
+  .form-group select{padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2300d4b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+  .form-group input::placeholder{color:#7d9db1}
+  .form-submit{min-height:56px;clip-path:none;border-radius:6px;font-family:'Manrope',sans-serif;font-size:17px;font-weight:700;letter-spacing:0;text-transform:none}
+  .form-note{font-family:'Manrope',sans-serif;font-size:14px;letter-spacing:0;color:#9dbdd0;text-align:left}
+  .form-success{padding:0;text-align:left}
+  .form-success h3{font-size:34px;line-height:1.1}
+  .form-success p{font-size:17px;color:#c3dae6}
+  .form-success>div:last-child{flex-direction:column}
+  .page .btn-p,.page .btn-o{width:100%;min-height:54px;padding:0 16px;clip-path:none;border-radius:6px;font-family:'Manrope',sans-serif;font-size:16px;font-weight:700;letter-spacing:0;text-transform:none}
+
+  /* Service detail pages */
+  .svc-page-hero{padding:92px 0 40px;background:none;border:0}
+  .svc-page-hero::after{display:none}
+  .svc-back-btn{min-height:44px;margin-bottom:12px;font-size:15px;letter-spacing:0;text-transform:none;opacity:1}
+  .svc-page-meta{flex-wrap:wrap;font-size:14px;letter-spacing:0}
+  .svc-page-flag{font-family:'Manrope',sans-serif;font-size:12px;letter-spacing:0;text-transform:none}
+  .svc-page-h1{font-size:36px;letter-spacing:-1px}
+  .svc-page-lead{font-size:18px;margin-bottom:28px;opacity:1;color:#c3dae6}
+  .svc-stats-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc-stat{min-width:0;padding:16px;border:0}
+  .svc-stat:nth-child(3){grid-column:1/-1;border-top:1px solid var(--border)}
+  .svc-stat-n{font-size:22px;line-height:1.15;overflow-wrap:anywhere}
+  .svc-stat-l{font-family:'Manrope',sans-serif;font-size:13px;letter-spacing:0;text-transform:none;opacity:1;color:#a9c6d6}
+  .svc-section{padding:40px 0}
+  .svc-two-col{gap:12px}
+  .svc-col-num{display:none}
+  .svc-col-title{font-size:26px;margin-bottom:0!important}
+  .svc-del-header{margin-bottom:16px}
+  .svc-body-text{font-size:16px;line-height:1.65;opacity:1;color:#c3dae6}
+  .svc-del-grid{grid-template-columns:1fr}
+  .svc-del{padding:16px;font-size:16px}
+  .svc-cta-strip{padding:48px 0 0;border:0;background:none}
+  .svc-cta-strip .container{text-align:left!important}
+  .svc-cta-label{display:none}
+  .svc-cta-h2{font-size:28px;letter-spacing:-.5px;line-height:1.12}
+  .svc-cta-desc{font-size:16px;opacity:1;color:#c3dae6;margin-bottom:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ticker,.ring,body::after{animation:none}}
 </style>
 </head>
 <body>
@@ -400,11 +536,71 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:64px
   </ul>
   <a class="nav-email" href="#" onclick="window.location='mail'+'to:info@kzshield.com';return false;">info&#64;kzshield.com</a>
   <button class="nav-cta" onclick="showPage('contact')">Free Assessment</button>
-  <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+  <button class="hamburger" id="hamburger" aria-label="Open menu" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<dialog class="m-menu" id="mMenu" aria-label="Menu">
+  <header><img id="mMenuLogo" alt="KZShield LLC"><button class="m-close" type="button" aria-label="Close menu" onclick="closeMenu()"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l16 16M21 5L5 21"/></svg></button></header>
+  <div class="m-links">
+    <button type="button" onclick="showPage('home')">Home</button>
+    <button type="button" onclick="showPage('services')">Services</button>
+    <button type="button" onclick="showPage('about')">About</button>
+    <button type="button" onclick="showPage('contact')">Contact</button>
+  </div>
+  <div class="m-stack"><button class="m-btn" type="button" onclick="showPage('contact')">Book a free security check</button><a class="m-btn2" href="tel:+12679042959">Call (267) 904-2959</a><a class="m-mail" href="mailto:info@kzshield.com">info@kzshield.com</a></div>
+</dialog>
+
 
 <!-- ===== HOME ===== -->
 <div class="page active" id="page-home">
+  <div class="m-view">
+    <section class="m-hero">
+      <h1>Shield your <span>business.</span></h1>
+      <p class="m-sub">Stay compliant. Stay insured.</p>
+      <p class="m-big">We help medical and dental offices, restaurants and other local businesses meet HIPAA and card payment rules, without needing an IT department.</p>
+      <div class="m-stack"><button class="m-btn" type="button" onclick="showPage('contact')">Book a free security check</button><button class="m-btn2" type="button" onclick="showPage('services')">See our services</button></div>
+      <p class="m-small">Delaware County and Greater Philadelphia. Replies within 1 business day.</p>
+    </section>
+    <section class="m-panel">
+      <h2>What we cover in 30 minutes</h2>
+      <ul class="m-tiles"><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>PCI DSS</li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12l2 2 4-4M9 18h6"/></svg>HIPAA</li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Email and passwords</li><li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Backups</li></ul>
+      <p>You leave with a short list of what's working and what to fix. No sales pitch, no obligation.</p>
+    </section>
+    <section>
+      <h2>What kind of business do you run?</h2>
+      <div class="m-stack">
+      <button class="m-row" type="button" onclick="showServicePage('svc-hipaa')"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h8v9h9v8h-9v9h-8v-9H4v-8h9z"/></svg><span><strong>Medical or dental office</strong>HIPAA risk analysis and policies</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="m-row" type="button" onclick="showServicePage('svc-pci')"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="28" height="20" rx="3"/><path d="M3 14h28M8 21h6"/></svg><span><strong>Restaurant or shop</strong>PCI DSS for card payments</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+      <button class="m-row" type="button" onclick="showPage('services')"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="26" height="18" rx="2"/><path d="M12 11V6h10v5M4 19h26"/></svg><span><strong>Another local business</strong>Risk assessment and insurance readiness</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+      </div>
+    </section>
+    <section class="m-faq">
+      <h2>Blind spots worth checking</h2>
+      <div>
+      <details name="m-spots" open><summary>Phishing emails</summary><p>Your employees are the most targeted way in. Short training and practice tests teach them to spot fake emails.</p></details>
+      <details name="m-spots"><summary>Vendors with access</summary><p>Every software tool, payment processor and contractor is a door into your systems. If they get breached, you can be too.</p></details>
+      <details name="m-spots"><summary>No written policies</summary><p>Security policies are among the first things an auditor asks for.</p></details>
+      <details name="m-spots"><summary>Card payment rules</summary><p>If you accept credit cards, PCI DSS applies to you, whatever your size.</p></details>
+      <details name="m-spots"><summary>Cyber insurance fine print</summary><p>Policies often require controls such as MFA and backups. Missing them can put a claim at risk.</p></details>
+      <details name="m-spots"><summary>No plan for a breach</summary><p>A written plan tells your team who to call and what to do first.</p></details>
+      </div>
+    </section>
+    <section>
+      <h2>How it works</h2>
+      <ol class="m-steps">
+        <li><b aria-hidden="true">1</b><div><h3>Free 30-minute check</h3><p>About ten plain-language questions, by phone or video.</p></div></li>
+        <li><b aria-hidden="true">2</b><div><h3>Written findings and a fixed price</h3><p>What to fix first, and exactly what it would cost for us to help.</p></div></li>
+        <li><b aria-hidden="true">3</b><div><h3>Fix it and document it</h3><p>You get the policies and evidence your auditor, insurer or customers ask for.</p></div></li>
+      </ol>
+    </section>
+    <section class="m-panel">
+      <div class="m-who"><i aria-hidden="true">RD</i><div><h2>Rene Dossa</h2><p>Founder, ISO 27001 Lead Auditor</p></div></div>
+      <p>The person you meet on your free check is the auditor who does the work.</p>
+      <button class="m-link" type="button" onclick="showPage('about')">About KZShield</button>
+    </section>
+  </div>
+
   <section class="hero">
     <div class="container">
       <div class="hero-glow"></div>
@@ -545,6 +741,39 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:64px
 
 <!-- ===== SERVICES ===== -->
 <div class="page" id="page-services">
+  <div class="m-view">
+    <section><h1>Services</h1><p class="m-big">16 services in five groups. Tap a group to see what's in it.</p></section>
+    <div class="m-stack" style="margin-top:-20px">
+      <details class="m-group" name="m-groups" open><summary><span>Compliance<small>5 services</small></span></summary><div>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-pci')"><span><strong>PCI DSS v4.0 assessment</strong>Gap analysis and questionnaire help for businesses that take cards.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-hipaa')"><span><strong>HIPAA risk analysis</strong>The risk analysis HIPAA requires of practices that handle patient data.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-policy')"><span><strong>Security policies</strong>Plain-language policies your staff will read and follow.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-soc2')"><span><strong>SOC 2 readiness</strong>Find and close the gaps before your formal audit.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-iso')"><span><strong>ISO 27001 gap assessment</strong>Your current controls compared with the standard.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+      </div></details>
+      <details class="m-group" name="m-groups"><summary><span>Risk and insurance<small>3 services</small></span></summary><div>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-posture')"><span><strong>Security posture assessment</strong>A scored review and a prioritized list of fixes.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-risk')"><span><strong>Risk register</strong>Your risks written down, ranked and kept current.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-insurance')"><span><strong>Cyber insurance readiness</strong>Check your controls before you apply or renew.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+      </div></details>
+      <details class="m-group" name="m-groups"><summary><span>Staff training<small>2 services</small></span></summary><div>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-phishing')"><span><strong>Phishing simulation</strong>Practice emails and short training for your team.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-training')"><span><strong>Security awareness program</strong>Ongoing sessions built around staff roles.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+      </div></details>
+      <details class="m-group" name="m-groups"><summary><span>Vendors<small>4 services</small></span></summary><div>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-tprm')"><span><strong>Third-party risk assessment</strong>Review the vendors that can reach your data.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-vendor-contract')"><span><strong>Vendor contract review</strong>Security and breach terms, checked for gaps.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-vendor-monitor')"><span><strong>Ongoing vendor monitoring</strong>Yearly reviews and breach alerts.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-supply-chain')"><span><strong>Supply chain security</strong>Map the software your business depends on.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+      </div></details>
+      <details class="m-group" name="m-groups"><summary><span>Breach planning<small>2 services</small></span></summary><div>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-irp')"><span><strong>Incident response plan</strong>Who to call and what to do, written before you need it.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+        <button class="m-svc" type="button" onclick="showServicePage('svc-tabletop')"><span><strong>Tabletop exercises</strong>Practice the plan with your team.</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l6 6-6 6"/></svg></button>
+      </div></details>
+    </div>
+    <section><h2>Not sure where to start?</h2><p>The free 30-minute check tells you which of these apply to your business.</p><button class="m-btn" type="button" onclick="showPage('contact')">Book a free security check</button></section>
+  </div>
+
   <section class="services-hero"><div class="container"><div class="svc-hero-text">
     <div class="label">Full-Spectrum Protection</div>
     <h1>Every Service Your<br>Business Actually Needs</h1>
@@ -715,6 +944,16 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:64px
 
 <!-- ===== ABOUT ===== -->
 <div class="page" id="page-about">
+  <div class="m-view">
+    <section><h1>You work with the auditor, start to finish</h1><p class="m-big">KZShield is a founder-led practice in Delaware County, Pennsylvania. We give small businesses security guidance without the enterprise price tag or the jargon.</p></section>
+    <section class="m-panel">
+      <div class="m-who"><i aria-hidden="true">RD</i><div><h2>Rene Dossa</h2><p>Founder and Principal Consultant</p></div></div>
+      <ul class="m-facts"><li>ISO 27001 Lead Auditor</li><li>B.S. in Cybersecurity and Information Assurance</li><li>Hands-on IT support in enterprise environments</li></ul>
+    </section>
+    <section><h2>What to expect from us</h2><div class="m-vals"><div><h3>Plain language</h3><p>We explain every risk in words your whole team can use.</p></div><div><h3>No scare tactics, no upsells</h3><p>We recommend only what fits your size and industry.</p></div><div><h3>Prevention first</h3><p>The goal is to fix problems before they become incidents.</p></div><div><h3>In it for the long term</h3><p>We come back each year to check that your defenses still hold.</p></div></div></section>
+    <section><h2>Ready to talk?</h2><button class="m-btn" type="button" onclick="showPage('contact')">Book a free security check</button></section>
+  </div>
+
   <section class="about-hero"><div class="container"><div class="about-hero-grid">
     <div>
       <div class="label">Our Story</div>
@@ -786,6 +1025,10 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:64px
 
 <!-- ===== CONTACT ===== -->
 <div class="page" id="page-contact">
+  <div class="m-view">
+    <section><h1>Book your free security check</h1><p class="m-big">30 minutes by phone or video. Evening and Saturday times are available.</p></section>
+  </div>
+
   <section class="contact-hero"><div class="container">
     <div class="label">Get In Touch</div>
     <h1>Let's Find Your<br><span style="color:var(--accent)">Blind Spots.</span></h1>
@@ -807,17 +1050,18 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:64px
         <div class="form-title">Request Your Free Security Check</div>
         <div class="form-sub">Tell us about your business and we'll reply within one business day.</div>
         <div class="form-row">
-          <div class="form-group"><label>First Name</label><input type="text" id="fname" placeholder="Jane"></div>
-          <div class="form-group"><label>Last Name</label><input type="text" id="lname" placeholder="Smith"></div>
+          <div class="form-group"><label for="fname"><span class="d-only">First Name</span><span class="m-only">Your name</span></label><input type="text" id="fname" placeholder="Jane" autocomplete="name"></div>
+          <div class="form-group"><label for="lname">Last Name</label><input type="text" id="lname" placeholder="Smith"></div>
         </div>
-        <div class="form-group"><label>Business Email</label><input type="email" id="email" placeholder="jane@yourbusiness.com"></div>
-        <div class="form-group"><label>Company Name</label><input type="text" id="company" placeholder="Your Business LLC"></div>
+        <div class="form-group"><label for="email">Business Email</label><input type="email" id="email" placeholder="jane@yourbusiness.com" autocomplete="email"></div>
+        <div class="form-group m-only"><label for="phone">Phone (optional)</label><input type="tel" id="phone" autocomplete="tel"></div>
+        <div class="form-group"><label for="company">Company Name</label><input type="text" autocomplete="organization" id="company" placeholder="Your Business LLC"></div>
         <div class="form-row">
-          <div class="form-group"><label>Company Size</label><select id="size"><option value="" disabled selected>Select size</option><option>1-10 employees</option><option>11-50 employees</option><option>51-200 employees</option><option>200+ employees</option></select></div>
-          <div class="form-group"><label>Industry</label><select id="industry"><option value="" disabled selected>Select industry</option><option>Healthcare / Dental</option><option>Restaurant / Food Service</option><option>Accounting / Tax</option><option>Legal</option><option>Insurance / Financial Services</option><option>Retail / E-Commerce</option><option>Manufacturing</option><option>Professional Services</option><option>Other</option></select></div>
+          <div class="form-group"><label for="size">Company Size</label><select id="size"><option value="" disabled selected>Select size</option><option>1-10 employees</option><option>11-50 employees</option><option>51-200 employees</option><option>200+ employees</option></select></div>
+          <div class="form-group"><label for="industry">Industry</label><select id="industry"><option value="" disabled selected>Select industry</option><option>Healthcare / Dental</option><option>Restaurant / Food Service</option><option>Accounting / Tax</option><option>Legal</option><option>Insurance / Financial Services</option><option>Retail / E-Commerce</option><option>Manufacturing</option><option>Professional Services</option><option>Other</option></select></div>
         </div>
-        <div class="form-group"><label>Primary Concern</label><select id="concern"><option value="" disabled selected>What's your biggest concern?</option><option>PCI DSS / Payment Compliance</option><option>HIPAA Compliance</option><option>SOC 2 Readiness</option><option>General Security Assessment</option><option>Employee Phishing / Training</option><option>Cyber Insurance Readiness</option><option>Incident Response Planning</option><option>Vendor / Third-Party Risk</option><option>Not sure - need assessment</option></select></div>
-        <div class="form-group"><label>Additional Context (Optional)</label><textarea id="message" placeholder="Tell us anything else that would help us prepare for our conversation..."></textarea></div>
+        <div class="form-group"><label for="concern">Primary Concern</label><select id="concern"><option value="" disabled selected>What's your biggest concern?</option><option>PCI DSS / Payment Compliance</option><option>HIPAA Compliance</option><option>SOC 2 Readiness</option><option>General Security Assessment</option><option>Employee Phishing / Training</option><option>Cyber Insurance Readiness</option><option>Incident Response Planning</option><option>Vendor / Third-Party Risk</option><option>Not sure - need assessment</option></select></div>
+        <div class="form-group"><label for="message">Additional Context (Optional)</label><textarea id="message" placeholder="Tell us anything else that would help us prepare for our conversation..."></textarea></div>
         <button class="form-submit" id="formSubmitBtn" onclick="submitForm()">Submit Request &rarr;</button>
         <div class="form-note" id="formError" style="display:none;color:#ff6b6b"></div>
         <div class="form-note">No spam. No unsolicited sales calls. Just a focused conversation about your security.</div>
@@ -846,6 +1090,8 @@ footer{background:var(--surface);border-top:1px solid var(--border);padding:64px
 function showPage(name){
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
   document.getElementById('page-'+name).classList.add('active');
+  closeMenu();
+  document.getElementById('mBar').classList.toggle('contact',name==='contact');
   document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.toggle('active',a.dataset.page===name);});
   window.scrollTo({top:0,behavior:'smooth'});
   document.getElementById('navLinks').classList.remove('open');
@@ -890,6 +1136,7 @@ function showServicePage(id){
   var pg = document.getElementById('page-'+id);
   if(pg){
     pg.classList.add('active');
+    document.getElementById('mBar').classList.remove('contact');
     // update nav active state
     document.querySelectorAll('.nav-links a').forEach(function(a){a.classList.toggle('active', a.dataset.page==='services');});
     window.scrollTo({top:0,behavior:'smooth'});
@@ -931,7 +1178,12 @@ function goService(id){
     }
   },200);
 }
-function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+function toggleMenu(){
+  var logo=document.getElementById('mMenuLogo');
+  if(!logo.src)logo.src=document.querySelector('nav .logo img').src;
+  document.getElementById('mMenu').showModal();
+}
+function closeMenu(){var m=document.getElementById('mMenu');if(m.open)m.close();}
 function initReveal(){
   var page=document.querySelector('.page.active');
   if(!page)return;
@@ -949,6 +1201,7 @@ function submitForm(){
   if(!fname||!email){err.textContent='Please enter your name and email address.';err.style.display='block';return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Please enter a valid email address.';err.style.display='block';return;}
   var data={'First name':fname,'Last name':v('lname'),'Email':email,'Company':v('company'),'Company size':v('size'),'Industry':v('industry'),'Primary concern':v('concern'),'Message':v('message')};
+  if(v('phone'))data['Phone']=v('phone');
   function done(msg){
     if(msg){document.getElementById('formSuccessMsg').textContent=msg;}
     document.getElementById('contactFormWrap').style.display='none';
@@ -985,6 +1238,7 @@ document.querySelectorAll('.cy').forEach(function(el){el.textContent=new Date().
     for(var j=0;j<nc;j++)cols.push({x:j*22+11,y:Math.random()*H,sp:Math.random()*.5+.12,ch:Array.from({length:16},function(){return hex[Math.floor(Math.random()*16)];}),op:Math.random()*.045+.01,on:Math.random()>.55});
   }
   function draw(){
+    if(window.innerWidth<=900){setTimeout(draw,1000);return;} // background is hidden on phones; save battery
     ctx.clearRect(0,0,W,H);
     cols.forEach(function(col){
       if(!col.on)return;col.y+=col.sp;if(col.y>H+180)col.y=-180;
@@ -2252,6 +2506,11 @@ window.addEventListener('load',initReveal);
 </div></footer>
 </div>
 
+
+
+<!-- ===== MOBILE FOOTER AND BUTTON BAR ===== -->
+<footer class="m-footer"><a href="tel:+12679042959">(267) 904-2959</a><a href="mailto:info@kzshield.com">info@kzshield.com</a><p>Delaware County, PA<br>&copy; <span class="cy">2026</span> KZShield LLC. All rights reserved.</p></footer>
+<div class="m-bar" id="mBar"><a class="m-btn2" href="tel:+12679042959"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span class="m-short">Call</span><span class="m-long">Rather talk? Call us</span></a><button class="m-btn" type="button" onclick="showPage('contact')">Free security check</button></div>
 
 </body>
 </html>
